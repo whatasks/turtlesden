@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎄 Christmas List</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎄 Christmas Wish List</h1>
+      <p class="subtitle">AI-Powered Gift Planning</p>
+    </header>
+
+    <!-- Initial Screen: Create or Access List -->
+    <div id="welcomeScreen" class="screen active">
+      <div class="card">
+        <h2>Welcome!</h2>
+        <div class="button-group">
+          <button onclick="showCreateList()" class="btn btn-primary">Create My List</button>
+          <button onclick="showAccessList()" class="btn btn-secondary">Access Existing List</button>
+        </div>
+      </div>
+
+      <!-- Create List Form -->
+      <div id="createListForm" class="card hidden">
+        <h3>Create Your Christmas List</h3>
+        <input type="text" id="ownerName" placeholder="Your name" class="input">
+        <button onclick="createList()" class="btn btn-primary">Create List</button>
+        <button onclick="hideAllForms()" class="btn btn-text">Cancel</button>
+      </div>
+
+      <!-- Access List Form -->
+      <div id="accessListForm" class="card hidden">
+        <h3>Access a List</h3>
+        <div class="button-group">
+          <button onclick="showOwnerAccess()" class="btn btn-secondary">I'm the List Owner</button>
+          <button onclick="showShopperAccess()" class="btn btn-secondary">I'm Shopping for Someone</button>
+        </div>
+        <button onclick="hideAllForms()" class="btn btn-text">Cancel</button>
+
+        <!-- Owner Access -->
+        <div id="ownerAccessForm" class="hidden" style="margin-top: 20px;">
+          <input type="text" id="ownerListId" placeholder="List ID" class="input">
+          <input type="text" id="ownerAccessCode" placeholder="Access Code" class="input">
+          <button onclick="accessAsOwner()" class="btn btn-primary">Access My List</button>
+        </div>
+
+        <!-- Shopper Access -->
+        <div id="shopperAccessForm" class="hidden" style="margin-top: 20px;">
+          <input type="text" id="shopperListId" placeholder="List ID" class="input">
+          <button onclick="accessAsShopper()" class="btn btn-primary">View List</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- List Management Screen (Owner View) -->
+    <div id="ownerScreen" class="screen">
+      <div class="card">
+        <h2>My Christmas List</h2>
+        <div class="info-box">
+          <p><strong>List ID:</strong> <span id="displayListId"></span></p>
+          <p><strong>Access Code:</strong> <span id="displayAccessCode"></span></p>
+          <p class="small">Share the List ID with shoppers. Keep your Access Code private!</p>
+        </div>
+
+        <!-- AI Project Assistant -->
+        <div class="ai-section">
+          <h3>🤖 AI Project Assistant</h3>
+          <p>Tell me about a home project, and I'll suggest items for your list!</p>
+          <textarea id="projectDescription" placeholder="Example: I want to build a workbench in my garage..." class="textarea"></textarea>
+          <button onclick="getAISuggestions()" class="btn btn-primary">Get AI Suggestions</button>
+          <div id="aiSuggestions" class="suggestions hidden"></div>
+        </div>
+
+        <!-- Manual Add Item -->
+        <div class="add-item-section">
+          <h3>Add Item Manually</h3>
+          <input type="text" id="itemName" placeholder="Item name" class="input">
+          <textarea id="itemDescription" placeholder="Description (optional)" class="textarea"></textarea>
+          <input type="url" id="itemUrl" placeholder="Link (optional)" class="input">
+          <select id="itemPriority" class="input">
+            <option value="low">Low Priority</option>
+            <option value="medium" selected>Medium Priority</option>
+            <option value="high">High Priority</option>
+          </select>
+          <button onclick="addItem()" class="btn btn-primary">Add to List</button>
+        </div>
+
+        <!-- Items List -->
+        <div class="items-section">
+          <h3>Your Wish List</h3>
+          <div id="ownerItemsList" class="items-list"></div>
+        </div>
+
+        <button onclick="logout()" class="btn btn-text">Logout</button>
+      </div>
+    </div>
+
+    <!-- Shopping Screen (Shopper View) -->
+    <div id="shopperScreen" class="screen">
+      <div class="card">
+        <h2>Christmas List for <span id="listOwnerName"></span></h2>
+
+        <!-- AI Shopping Assistant -->
+        <div class="ai-section">
+          <h3>🎁 AI Shopping Assistant</h3>
+          <p>Let AI help you pick the perfect gift!</p>
+          <input type="text" id="shopperRelationship" placeholder="Your relationship (e.g., friend, parent, sibling)" class="input">
+          <input type="text" id="shopperBudget" placeholder="Your budget (optional)" class="input">
+          <button onclick="getGiftRecommendation()" class="btn btn-primary">Get AI Recommendation</button>
+          <div id="aiRecommendation" class="recommendation hidden"></div>
+        </div>
+
+        <!-- Items List for Shoppers -->
+        <div class="items-section">
+          <h3>Wish List Items</h3>
+          <p class="small">Items marked as purchased are hidden from the list owner!</p>
+          <div id="shopperItemsList" class="items-list"></div>
+        </div>
+
+        <button onclick="logout()" class="btn btn-text">Back to Home</button>
+      </div>
+    </div>
+
+    <!-- Purchaser Name Modal -->
+    <div id="purchaserModal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Mark as Purchased</h3>
+        <input type="text" id="purchaserName" placeholder="Your name" class="input">
+        <div class="button-group">
+          <button onclick="confirmPurchase()" class="btn btn-primary">Confirm</button>
+          <button onclick="closeModal()" class="btn btn-secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
